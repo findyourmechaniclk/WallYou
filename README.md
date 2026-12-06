@@ -58,6 +58,33 @@
 <img src="https://hosted.weblate.org/widgets/you-apps/-/wall-you/287x66-grey.png" alt="Translation status" />
 </a>
 
+## Usage as a Library
+You can use the wallpaper APIs implemented in Wall You in your own Kotlin or Java projects.
+
+See [here](https://repo1.maven.org/maven2/io/github/you-apps/wallpaper-apis/) for the latest version number.
+```kts
+dependencies {
+  implementation("io.github.you-apps:wallpaper-apis:<version>")
+}
+```
+
+```kotlin
+val api = PixabayApi()
+
+val wallpapers = api.getWallpapers(page = 1)
+```
+
+Wallpaper APIs expose [a list of filters](https://github.com/you-apps/WallYou/blob/main/wallpaper-apis/src/main/java/net/youapps/wallpaper_apis/WallpaperApi.kt#L21)
+you can set to filter or sort the wallpaper results. You can apply them by updating `WallpaperApi#selectedFilters`, e.g.
+
+```kotlin
+api.selectedFilters["category"] = "illustrations"
+
+val wallpapers = api.getWallpapers(page = 1) // only returns illustrations
+```
+
+See [here](https://github.com/you-apps/WallYou/tree/main/wallpaper-apis/src/main/java/net/youapps/wallpaper_apis) for the list of supported websites and the `WallpaperApi` interface.
+
 ## Credits
 * Icon design by [M00NJ](https://github.com/M00NJ)
 

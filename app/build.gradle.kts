@@ -7,6 +7,9 @@ plugins {
     id("com.google.devtools.ksp")
 }
 
+val rootVersionName: String by rootProject.extra
+val rootVersionCode: Int by rootProject.extra
+
 android {
     namespace = "com.bnyro.wallpaper"
     compileSdk = 37
@@ -15,8 +18,8 @@ android {
         applicationId = "com.bnyro.wallpaper"
         minSdk = 24
         targetSdk = 36
-        versionCode = 43
-        versionName = "17.1"
+        versionCode = rootVersionCode
+        versionName = rootVersionName
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
